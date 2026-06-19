@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <title>Home Portal</title>
+      {% load static %}
+      <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.4/jquery-confirm.min.css">
+      <style>
+      </style>
+   </head>
+   <body class="bg-light text-dark">
+      <!-- Navigation -->
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary py-3">
+         <div class="container">
+            <h3 class="navbar-brand fw-bold" >TNEA Counselling</h3>
+            <div class="d-flex gap-3">
+               <a href="/home/" class="nav-link text-white">Home</a>
+               <a href="/college/" class="nav-link text-white">Colleges</a>
+               <a href="/cutoff/" class="nav-link text-white">Cutoffs</a>
+               <a href="/about/" class="nav-link text-white">About</a>
+               <a href="/contact/" class="nav-link text-white">Contact</a>
+            </div>
+            <div class="d-flex gap-2 ms-auto">
+               <button id="loginBtn" class="btn btn-light text-primary">Login</button>
+               <button id="signupBtn" class="btn btn-light text-primary">Sign Up</button>
+            </div>
+         </div>
+      </nav>
+      <!-- Main Content -->
+      <div id="mainContent d-flex">
+         <div class="row">
+            <div class="p-5 col-6">
+               <div class="container">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h1 class="display-4 fw-bold mb-4">Find Your Perfect Engineering College</h1>
+                        <p class="lead text-muted mb-4">Navigate through TNEA counselling with ease. Filter colleges based on cutoff marks, fees structure, and find the best match for your future.</p>
+                        <a href="/college/" class="btn btn-primary btn-lg">Explore Colleges</a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <!-- College Filter Section -->
+            <div class="bg-light p-5 col-6">
+               <div class="bg-white rounded shadow p-4 container">
+                  <h2 class="h4 fw-semibold mb-4">Filter Colleges</h2>
+                  <div class="p-3">
+                     <div class="my-2">
+                        <label class="form-label">Branch</label>
+                        <select id="branch" class="form-select">
+                           <option value="">All Branches</option>
+                           <option value="cse">Computer Science Engineering</option>
+                           <option value="ece">Electronics & Communication</option>
+                           <option value="eee">Electrical & Electronics</option>
+                           <option value="mech">Mechanical Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil"></option>
+                           <option value="civil"></option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                           <option value="civil">Civil Engineering</option>
+                        </select>
+                     </div>
+                     <div class="my-2">
+                        <label class="form-label">Cutoff Range</label>
+                        <div class="input-group">
+                           <input type="number" id="minCutoff" placeholder="Min" class="form-control">
+                           <span class="input-group-text">to</span>
+                           <input type="number" id="maxCutoff" placeholder="Max" class="form-control">
+                        </div>
+                     </div>
+                     <div class="my-2">
+                        <label class="form-label">Annual Fees Range (₹)</label>
+                        <div class="input-group">
+                           <input type="number" id="minFees" placeholder="Min" class="form-control">
+                           <span class="input-group-text">to</span>
+                           <input type="number" id="maxFees" placeholder="Max" class="form-control">
+                        </div>
+                     </div>
+                  </div>
+                  <div class="text-center mt-4">
+                     <button id="filterBtn" class="btn btn-primary">Apply Filters</button>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!-- College Results -->
+         <div class="container my-5">
+            <h2 class="h4 fw-semibold mb-4">College Results</h2>
+            <div id="collegeResults" class="row g-4">
+               <!-- Dynamic college cards here -->
+            </div>
+         </div>
+         <div class="container my-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class=" fw-bold text-dark">Anna University</h2>
+                    <span class="badge bg-success text-light">Anna University Affiliated</span>
+                </div>
+                <p class="text-muted mb-3">Chennai, Tamil Nadu</p>
+
+                <div class="row">
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">B.Tech CS Fee (yearly)</p>
+                        <p class="fw-semibold">₹50,000</p>
+                    </div>
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">Placement Rate</p>
+                        <p class="fw-semibold">92%</p>
+                    </div>
+                   <div class="col">
+                    <p class="mb-0 text-secondary small">Average Package</p>
+                    <p class="fw-semibold">₹8.00 LPA</p>
+                </div>
+                </div>
+
+
+
+                <button class="btn btn-primary mt-3 w-100" data-id="1">View Details</button>
+            </div>
+        </div>
+    </div>
+ <div class="container my-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class=" fw-bold text-dark">Anna University</h2>
+                    <span class="badge bg-success text-light">Anna University Affiliated</span>
+                </div>
+                <p class="text-muted mb-3">Chennai, Tamil Nadu</p>
+
+                <div class="row">
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">B.Tech CS Fee (yearly)</p>
+                        <p class="fw-semibold">₹50,000</p>
+                    </div>
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">Placement Rate</p>
+                        <p class="fw-semibold">92%</p>
+                    </div>
+                   <div class="col">
+                    <p class="mb-0 text-secondary small">Average Package</p>
+                    <p class="fw-semibold">₹8.00 LPA</p>
+                </div>
+                </div>
+
+
+
+                <button class="btn btn-primary mt-3 w-100" data-id="1">View Details</button>
+            </div>
+        </div>
+    </div>
+ <div class="container my-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class=" fw-bold text-dark">Anna University</h2>
+                    <span class="badge bg-success text-light">Anna University Affiliated</span>
+                </div>
+                <p class="text-muted mb-3">Chennai, Tamil Nadu</p>
+
+                <div class="row">
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">B.Tech CS Fee (yearly)</p>
+                        <p class="fw-semibold">₹50,000</p>
+                    </div>
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">Placement Rate</p>
+                        <p class="fw-semibold">92%</p>
+                    </div>
+                   <div class="col">
+                    <p class="mb-0 text-secondary small">Average Package</p>
+                    <p class="fw-semibold">₹8.00 LPA</p>
+                </div>
+                </div>
+
+
+
+                <button class="btn btn-primary mt-3 w-100" data-id="1">View Details</button>
+            </div>
+        </div>
+    </div>
+ <div class="container my-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class=" fw-bold text-dark">Anna University</h2>
+                    <span class="badge bg-success text-light">Anna University Affiliated</span>
+                </div>
+                <p class="text-muted mb-3">Chennai, Tamil Nadu</p>
+
+                <div class="row">
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">B.Tech CS Fee (yearly)</p>
+                        <p class="fw-semibold">₹50,000</p>
+                    </div>
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">Placement Rate</p>
+                        <p class="fw-semibold">92%</p>
+                    </div>
+                   <div class="col">
+                    <p class="mb-0 text-secondary small">Average Package</p>
+                    <p class="fw-semibold">₹8.00 LPA</p>
+                </div>
+                </div>
+
+
+
+                <button class="btn btn-primary mt-3 w-100" data-id="1">View Details</button>
+            </div>
+        </div>
+    </div>
+ <div class="container my-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h2 class=" fw-bold text-dark">Anna University</h2>
+                    <span class="badge bg-success text-light">Anna University Affiliated</span>
+                </div>
+                <p class="text-muted mb-3">Chennai, Tamil Nadu</p>
+
+                <div class="row">
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">B.Tech CS Fee (yearly)</p>
+                        <p class="fw-semibold">₹50,000</p>
+                    </div>
+                    <div class="col">
+                        <p class="mb-0 text-secondary small">Placement Rate</p>
+                        <p class="fw-semibold">92%</p>
+                    </div>
+                   <div class="col">
+                    <p class="mb-0 text-secondary small">Average Package</p>
+                    <p class="fw-semibold">₹8.00 LPA</p>
+                </div>
+                </div>
+
+
+
+                <button class="btn btn-primary mt-3 w-100" data-id="1">View Details</button>
+            </div>
+        </div>
+    </div>
+      </div>
+
+      <!-- Login Modal -->
+      <div id="loginModal" class="modal " style="display:none;background-color:#fff;" tabindex="-1">
+         <div class="modal-dialog">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title">Login</h5>
+                  <button id="loginClose" type="button" class="btn-close closeModal"></button>
+               </div>
+               <form id="loginForm" method="post" action="/save_student_info/">
+                   {% csrf_token %}
+                  <div class="modal-body">
+                     <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="login_email" type="email" id="loginEmail" class="form-control" required>
+                     </div>
+                     <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input name="login_pass" type="password" id="loginPassword" class="form-control" required>
+                     </div>
+                  </div>
+                  <div class="modal-footer">
+                     <button type="submit" class="btn btn-primary">Login</button>
+                     <p class="ms-auto">Don't have an account? <button id="loginBtn1" class="btn btn-outline-primary text-primary">Login</button></p>
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+      <!-- Signup Modal -->
+      <div id="signupModal" class="modal "style="display:none;" tabindex="-1">
+         <div class="modal-dialog">
+            <div class="modal-content">
+               <div class="modal-header">
+                  <h5 class="modal-title">Create Account</h5>
+                  <button id="closeSignup" type="button" class="btn-close closeModal"></button>
+               </div>
+               <form id="signupForm">
+                  <div class="modal-body">
+                     <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="signupName" class="form-control" required>
+                     </div>
+                     <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="signupEmail" class="form-control" required>
+                     </div>
+                     <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="signupPassword" class="form-control" required>
+                     </div>
+                     <div class="mb-3">
+                        <label class="form-label">Cutoff Mark</label>
+                        <input type="number" id="signupCutoff" class="form-control" required>
+                     </div>
+                  </div>
+                  <div class="modal-footer">
+                     <button id="Signup" type="submit" class="btn btn-primary">Sign Up</button>
+                     <p class="ms-auto">Already have an account? <a href="#" id="showLogin">Login</a></p>
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+      <!-- jQuery -->
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <!-- jQuery Confirm -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-confirm/3.3.4/jquery-confirm.min.js"></script>
+      <script src="{% static 'js/bootstrap.min.js' %}"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <script src="{% static 'js/tnea.js' %}"></script>
+   </body>
+</html>

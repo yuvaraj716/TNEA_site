@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Colleges</title>
+    {% load static %}
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css" rel="stylesheet">
+    <style>
+        mark { background-color: yellow; padding: 2px; }
+    </style>
+</head>
+<body>
+    <div class="ms-2">
+        <h1>Colleges List</h1>
+    </div>
+
+    <form method="POST" action="{% url 'update_status' %}">
+        {% csrf_token %}
+
+        <!-- Status Selection -->
+        <div class="p-3">
+            <label><input type="radio" name="status" value="super"> Super</label>
+            <label><input type="radio" name="status" value="good"> Good</label>
+            <label><input type="radio" name="status" value="bad"> Bad</label>
+            <button type="submit" class="btn btn-primary btn-sm ms-3">Apply</button>
+        </div>
+
+        <!-- Colleges Table -->
+        <div class="m-2 overflow-scroll">
+            <table id="collegeTable" class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="select_all"></th>
+                        <th>id</th>
+                        <th>College Name</th>
+                        <th>Address</th>
+                        <th>District</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for st in std %}
+                    <tr>
+                        <td><input type="checkbox" class="select-item" name="selected_ids" value="{{ st.0 }}"></td>
+                        <td>{{ st.0 }}</td>
+                        <td>{{ st.1 }}</td>
+                        <td>{{ st.2 }}</td>
+                        <td>{{ st.3 }}</td>
+                        <td>{{ st.4 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </form>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#collegeTable').DataTable({
+                columnDefs: [
+                    {
+                        targets: 0,
+                        orderable: false
+                    }
+                ]
+            });
+            $('#select_all').on('click', function () {
+                $('.select-item').prop('checked', this.checked);
+
+            });
+        });
+    </script>
+</body>
+</html>
